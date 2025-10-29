@@ -62,6 +62,8 @@
         
         h3 {
             font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
         }
         
         p {
@@ -134,9 +136,17 @@
         }
         
         .logo {
+            display: flex;
+            align-items: center;
             font-size: 1.5rem;
             font-weight: 700;
             color: var(--primary);
+        }
+        
+        .bolt-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: var(--secondary);
         }
         
         .logo span {
@@ -195,6 +205,65 @@
             margin-top: 2rem;
         }
         
+        /* About Section */
+        .about-section {
+            background-color: white;
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            text-align: left;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .accent {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .secondary {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .about-list {
+            margin: 20px 0;
+        }
+        
+        .about-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .about-list li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .promise-box {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
         /* Services Section */
         .services-grid {
             display: grid;
@@ -208,6 +277,8 @@
             overflow: hidden;
             box-shadow: var(--shadow);
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
         
         .service-card:hover {
@@ -223,6 +294,9 @@
         
         .service-body {
             padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
         
         .problem, .solution, .result {
@@ -281,6 +355,8 @@
             box-shadow: var(--shadow);
             text-align: center;
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
         }
         
         .pricing-card:hover {
@@ -295,6 +371,9 @@
         
         .pricing-body {
             padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
         
         .price {
@@ -312,6 +391,7 @@
         .features {
             list-style: none;
             margin: 20px 0;
+            flex-grow: 1;
         }
         
         .features li {
@@ -321,6 +401,10 @@
         
         .features li:last-child {
             border-bottom: none;
+        }
+        
+        .pricing-button {
+            margin-top: auto;
         }
         
         /* Contact Section */
@@ -443,6 +527,14 @@
                 margin-bottom: 10px;
             }
             
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-text h2 {
+                text-align: center;
+            }
+            
             nav ul {
                 display: none;
                 flex-direction: column;
@@ -477,10 +569,14 @@
     <!-- Header -->
     <header>
         <div class="container header-container">
-            <div class="logo">Amine<span>Automation</span></div>
+            <div class="logo">
+                <div class="bolt-icon">⚡</div>
+                <div>Amine<span>Automation</span></div>
+            </div>
             <nav>
                 <div class="mobile-menu">☰</div>
                 <ul>
+                    <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#pricing">Pricing</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -497,6 +593,39 @@
             <div class="hero-buttons">
                 <a href="#contact" class="btn">Get Started Today</a>
                 <a href="#services" class="btn btn-outline">View My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2>Who Am I?</h2>
+                    <p>I'm <span class="accent">Amine Bachane</span>, a <span class="highlight">Software & Networking Engineer</span> based in Rabat. With a background in <span class="secondary">Software Dev / Cybersecurity</span> and years of hands-on work <span class="highlight">automating workflows</span>, <span class="highlight">optimizing web systems</span> and <span class="highlight">integrating AI solutions</span>, I bridge the gap between code and business impact.</p>
+                    
+                    <p>I specialize in:</p>
+                    <ul class="about-list">
+                        <li><span class="highlight">Fast-turnaround website fixes</span> (HTML/JS/PHP/WordPress)</li>
+                        <li>Building <span class="highlight">automation scripts and pipelines</span> (Python/Node.js)</li>
+                        <li>Integrating <span class="highlight">AI/ChatGPT APIs</span> into web services</li>
+                        <li><span class="highlight">Optimizing site performance, security and monitoring</span></li>
+                    </ul>
+                    
+                    <p>I speak <span class="secondary">English, French & Arabic</span> fluently — which lets me serve clients from North Africa, Europe and beyond with clarity and cultural fit.</p>
+                    
+                    <div class="promise-box">
+                        <p><strong>My promise:</strong> you'll get a <span class="accent">working solution delivered within 24-72 hours</span>, clear documentation, a live walkthrough and <span class="secondary">3-day free bug-fix support</span>. No fluff, just impact.</p>
+                        <p style="margin-top: 10px;"><em>Let's turn your idea or site problem into a reliable, automated system.</em></p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for profile image -->
+                    <div style="background-color: var(--light); height: 400px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-light);">
+                        [Profile Image Placeholder]
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -671,7 +800,9 @@
                             <li>24-48h delivery</li>
                             <li>1 revision</li>
                         </ul>
-                        <a href="#contact" class="btn btn-outline">Choose Plan</a>
+                        <div class="pricing-button">
+                            <a href="#contact" class="btn">Choose Plan</a>
+                        </div>
                     </div>
                 </div>
 
@@ -689,7 +820,9 @@
                             <li>2 revisions</li>
                             <li>Basic documentation</li>
                         </ul>
-                        <a href="#contact" class="btn">Choose Plan</a>
+                        <div class="pricing-button">
+                            <a href="#contact" class="btn">Choose Plan</a>
+                        </div>
                     </div>
                 </div>
 
@@ -708,7 +841,9 @@
                             <li>Detailed documentation</li>
                             <li>1 month support</li>
                         </ul>
-                        <a href="#contact" class="btn btn-accent">Choose Plan</a>
+                        <div class="pricing-button">
+                            <a href="#contact" class="btn btn-accent">Choose Plan</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -790,7 +925,10 @@
     <footer>
         <div class="container">
             <div class="footer-content">
-                <div class="logo">Amine<span>Automation</span></div>
+                <div class="logo">
+                    <div class="bolt-icon">⚡</div>
+                    <div>Amine<span>Automation</span></div>
+                </div>
                 <p>Amine Munster — Software & Networking Engineer. EN / FR / AR.</p>
                 <div class="social-links">
                     <a href="#" title="GitHub">GitHub</a>
