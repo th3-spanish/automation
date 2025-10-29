@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Automation & Web Fixes | Amine</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
     <style>
         /* Base Styles */
         :root {
@@ -31,6 +32,7 @@
             line-height: 1.6;
             color: var(--text);
             background-color: #f9f9f9;
+            overflow-x: hidden;
         }
         
         .container {
@@ -92,6 +94,7 @@
             transition: var(--transition);
             border: none;
             cursor: pointer;
+            white-space: nowrap;
         }
         
         .btn:hover {
@@ -132,7 +135,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
+            padding: 15px 0;
         }
         
         .logo {
@@ -156,10 +159,11 @@
         nav ul {
             display: flex;
             list-style: none;
+            align-items: center;
         }
         
         nav ul li {
-            margin-left: 30px;
+            margin-left: 20px;
         }
         
         nav ul li a {
@@ -169,6 +173,19 @@
         
         nav ul li a:hover {
             color: var(--secondary);
+        }
+        
+        .nav-cta {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-left: 15px !important;
+        }
+        
+        .nav-cta:hover {
+            background-color: #c0392b;
+            color: white !important;
         }
         
         .mobile-menu {
@@ -218,7 +235,7 @@
         }
         
         .about-text h2 {
-            text-align: left;
+            text-align: center;
         }
         
         .highlight {
@@ -405,6 +422,7 @@
         
         .pricing-button {
             margin-top: auto;
+            padding-bottom: 10px;
         }
         
         /* Contact Section */
@@ -418,6 +436,14 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+        }
+        
+        .contact-form h3 {
+            color: var(--primary);
         }
         
         .contact-item {
@@ -446,6 +472,7 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 500;
+            color: var(--primary);
         }
         
         .form-control {
@@ -455,6 +482,7 @@
             border-radius: 4px;
             font-family: inherit;
             transition: var(--transition);
+            color: var(--text);
         }
         
         .form-control:focus {
@@ -482,6 +510,18 @@
             gap: 20px;
         }
         
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-logo span {
+            color: var(--secondary);
+        }
+        
         .social-links {
             display: flex;
             gap: 15px;
@@ -489,17 +529,50 @@
         
         .social-links a {
             color: white;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
         }
         
         .social-links a:hover {
             color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
         }
         
         .copyright {
             color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
+        }
+        
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .floating-cta:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            color: white;
         }
         
         /* Responsive Styles */
@@ -555,11 +628,46 @@
                 margin: 10px 0;
             }
             
+            .nav-cta {
+                margin-left: 0 !important;
+                text-align: center;
+            }
+            
             .mobile-menu {
                 display: block;
             }
             
             .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-cta {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .pricing-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -580,6 +688,7 @@
                     <li><a href="#services">Services</a></li>
                     <li><a href="#pricing">Pricing</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact" class="nav-cta">Get Started</a></li>
                 </ul>
             </nav>
         </div>
@@ -925,21 +1034,26 @@
     <footer>
         <div class="container">
             <div class="footer-content">
-                <div class="logo">
+                <div class="footer-logo">
                     <div class="bolt-icon">⚡</div>
                     <div>Amine<span>Automation</span></div>
                 </div>
                 <p>Amine Munster — Software & Networking Engineer. EN / FR / AR.</p>
                 <div class="social-links">
-                    <a href="#" title="GitHub">GitHub</a>
-                    <a href="#" title="LinkedIn">LinkedIn</a>
-                    <a href="#" title="Fiverr">Fiverr</a>
-                    <a href="#" title="Upwork">Upwork</a>
+                    <a href="#" title="GitHub">🔗</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                    <a href="#" title="Fiverr">💰</a>
+                    <a href="#" title="Upwork">👥</a>
                 </div>
                 <p class="copyright">&copy; 2023 Amine Automation. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Floating CTA -->
+    <a href="#contact" class="floating-cta">
+        <span>Get Started Today</span>
+    </a>
 
     <script>
         // Mobile Menu Toggle
@@ -986,6 +1100,11 @@
             } else {
                 header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
             }
+        });
+
+        // Add padding to bottom of pricing buttons for better spacing
+        document.querySelectorAll('.pricing-button').forEach(button => {
+            button.style.paddingBottom = '10px';
         });
     </script>
 </body>
